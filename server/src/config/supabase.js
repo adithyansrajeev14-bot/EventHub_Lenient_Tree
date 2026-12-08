@@ -5,7 +5,7 @@ let cachedClient = null;
 let cachedSignature = '';
 
 function readCredentials() {
-  const url = (process.env.SUPABASE_URL || '').trim();
+  const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim();
   const secretKey = (process.env.SUPABASE_SECRET_KEY || '').trim();
   return { url, secretKey };
 }

@@ -77,3 +77,12 @@ CREATE POLICY enrollments_select_own
   FOR SELECT
   TO authenticated
   USING (auth.uid() = student_id);
+
+-- Explicit least-privilege grants (fixes 42501 permission denied when default privileges are absent)
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL PRIVILEGES ON TABLE public.profiles, public.events, public.enrollments TO service_role;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT SELECT ON TABLE public.events TO anon, authenticated;
+GRANT SELECT ON TABLE public.profiles TO authenticated;
+GRANT SELECT ON TABLE public.enrollments TO authenticated;
+
