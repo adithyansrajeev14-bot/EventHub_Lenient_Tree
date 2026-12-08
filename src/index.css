@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@theme {
+  --color-paper: #FAF8F4;
+  --color-paper-card: #FFFFFF;
+  --color-paper-subtle: #F2EFE9;
+
+  --color-ink: #1C1B19;
+  --color-ink-secondary: #57534E;
+
+  --color-brand: #1F4D3A;
+  --color-brand-hover: #173A2B;
+  --color-brand-soft: #EDF3F0;
+
+  --color-accent: #C65D3B;
+  --color-accent-hover: #B04E2E;
+  --color-accent-soft: #FAF0EC;
+
+  --color-line: #E5E0D8;
+  --color-line-strong: #D3CCC0;
+
+  --color-muted: #6E6960;
+
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
