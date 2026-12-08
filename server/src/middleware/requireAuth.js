@@ -29,6 +29,30 @@ async function resolveUserFromToken(token) {
       meta.name ||
       (authData.user.email ? authData.user.email.split('@')[0] : 'Student');
 
+    const allowedDepartments = new Set(['CSE', 'ECE', 'EEE', 'ME', 'CE']);
+    const department = allowedDepartments.has(meta.department) ? meta.department : 'CSE';
+    const parsedYear = Number(meta.year);
+    const year =
+      Number.isInteger(parsedYear) && parsedYear >= 1 && parsedYear <= 4 ? parsedYear : null;
+    const rawRegNo =
+      typeof meta.register_number === 'string' && meta.register_number.trim()
+        ? meta.register_number.trim().toUpperCase()
+        : null;
+    const phone =
+      typeof meta.phone === 'string' && meta.phone.trim() ? meta.phone.trim() : null;
+
+    let registerNumber = null;
+    if (rawRegNo) {
+      const { data: existingReg } = await supabase
+        .from('profiles')
+        .select('id')
+        .eq('register_number', rawRegNo)
+        .maybeSingle();
+      if (!existingReg) {
+        registerNumber = rawRegNo;
+      }
+    }
+
     const { data: created, error: insertError } = await supabase
       .from('profiles')
       .insert({
@@ -36,7 +60,10 @@ async function resolveUserFromToken(token) {
         role: 'student',
         name: String(fallbackName).trim(),
         email: authData.user.email,
-        department: 'CSE',
+        register_number: registerNumber,
+        department,
+        year,
+        phone,
         is_active: true,
       })
       .select(PROFILE_COLUMNS)

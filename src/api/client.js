@@ -3,6 +3,17 @@ import { supabase } from '../lib/supabase.js';
 
 function resolveApiBaseUrl() {
   const raw = (import.meta.env.VITE_API_URL || '/api').trim();
+  if (!raw || raw.includes('.supabase.co')) {
+    return '/api';
+  }
+  if (
+    typeof window !== 'undefined' &&
+    window.location.hostname !== 'localhost' &&
+    window.location.hostname !== '127.0.0.1' &&
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(raw)
+  ) {
+    return '/api';
+  }
   const withoutTrailingSlash = raw.replace(/\/+$/, '') || '/api';
   return withoutTrailingSlash.endsWith('/api')
     ? withoutTrailingSlash

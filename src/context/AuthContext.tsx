@@ -137,12 +137,26 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       );
     }
 
+    const yearMap: Record<AcademicYear, number> = {
+      '1st Year': 1,
+      '2nd Year': 2,
+      '3rd Year': 3,
+      '4th Year': 4,
+    };
+    const emailRedirectTo =
+      typeof window !== 'undefined' ? `${window.location.origin}/login` : undefined;
+
     const { data, error } = await supabase.auth.signUp({
       email: payload.email.trim(),
       password: payload.password,
       options: {
+        emailRedirectTo,
         data: {
           full_name: payload.fullName.trim(),
+          register_number: payload.registerNo.trim().toUpperCase(),
+          department: payload.department,
+          year: yearMap[payload.year] ?? 1,
+          phone: payload.phone?.trim() || undefined,
         },
       },
     });
