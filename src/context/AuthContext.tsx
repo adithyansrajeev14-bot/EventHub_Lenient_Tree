@@ -143,8 +143,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       '3rd Year': 3,
       '4th Year': 4,
     };
+    const basePath = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
     const emailRedirectTo =
-      typeof window !== 'undefined' ? `${window.location.origin}/login` : undefined;
+      typeof window !== 'undefined' ? `${window.location.origin}${basePath}/login` : undefined;
 
     const { data, error } = await supabase.auth.signUp({
       email: payload.email.trim(),
