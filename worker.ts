@@ -1,3 +1,4 @@
+import { setRuntimeEnv } from './server/src/config/supabase.js';
 import { demoLogin, demoRegister, getMe } from './server/src/controllers/auth.controller.js';
 import { getAdminStats } from './server/src/controllers/admin.controller.js';
 import {
@@ -247,6 +248,7 @@ function matchRoute(method: string, pathname: string): { route: RouteDef; params
 }
 
 function syncEnvToProcess(env: WorkerEnv) {
+  setRuntimeEnv(env, { requireSupabase: true });
   if (typeof process === 'undefined' || !process.env) return;
   try {
     process.env.REQUIRE_SUPABASE = 'true';

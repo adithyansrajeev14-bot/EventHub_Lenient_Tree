@@ -1,8 +1,8 @@
-import { tryGetSupabaseClient } from '../config/supabase.js';
+import { getEnvValue, tryGetSupabaseClient } from '../config/supabase.js';
 import { sendSuccess } from '../utils/response.js';
 
 function hasSuspiciousSupabaseUrl() {
-  const raw = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim();
+  const raw = getEnvValue('SUPABASE_URL') || getEnvValue('VITE_SUPABASE_URL');
   if (!raw) return false;
   try {
     const parsed = new URL(raw);
