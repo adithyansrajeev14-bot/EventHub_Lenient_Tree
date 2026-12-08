@@ -2,8 +2,8 @@ import axios from 'axios';
 import { supabase } from '../lib/supabase.js';
 
 function resolveApiBaseUrl() {
-  const raw = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').trim();
-  const withoutTrailingSlash = raw.replace(/\/+$/, '');
+  const raw = (import.meta.env.VITE_API_URL || '/api').trim();
+  const withoutTrailingSlash = raw.replace(/\/+$/, '') || '/api';
   return withoutTrailingSlash.endsWith('/api')
     ? withoutTrailingSlash
     : `${withoutTrailingSlash}/api`;
