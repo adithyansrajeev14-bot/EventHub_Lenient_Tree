@@ -6,7 +6,11 @@ import React, {
   useState,
 } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { apiClient, setUnauthorizedHandler } from '../api/client.js';
+import {
+  apiClient,
+  DEMO_TOKEN_STORAGE_KEY,
+  setUnauthorizedHandler,
+} from '../api/client.js';
 import { mapApiProfileToUser, updateStudent } from '../api/eventsApi';
 import { isSupabaseConfigured, supabase } from '../lib/supabase.js';
 import type { AcademicYear, Department, UserProfile, UserRole } from '../lib/types';
@@ -64,7 +68,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!supabase) {
-      setLoading(false);
+      const hasDemoToken =
+        typeof window !== 'undefined' &&
+        Boolean(window.localStorage.getItem(DEMO_TOKEN_STORAGE_KEY));
+      if (hasDemoToken) {
+        loadProfile().finally(() => setLoading(false));
+      } else {
+        setLoading(false);
+      }
       return;
     }
 
@@ -106,9 +117,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signIn = async (email: string, password: string): Promise<UserProfile> => {
     if (!supabase) {
-      throw new Error(
-        'Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.'
-      );
+      const response = await apiClient.post('/auth/demo-login', {
+        email: email.trim(),
+        password,
+      });
+      const { token, user: rawUser } = response.data?.data || {};
+      if (!token || !rawUser) {
+        throw new Error('Invalid email or password.');
+      }
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(DEMO_TOKEN_STORAGE_KEY, token);
+      }
+      const mapped = mapApiProfileToUser(rawUser);
+      setUser(mapped);
+      return mapped;
     }
 
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -131,18 +153,34 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const register = async (
     payload: RegisterPayload
   ): Promise<{ needsEmailConfirmation: boolean }> => {
-    if (!supabase) {
-      throw new Error(
-        'Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.'
-      );
-    }
-
     const yearMap: Record<AcademicYear, number> = {
       '1st Year': 1,
       '2nd Year': 2,
       '3rd Year': 3,
       '4th Year': 4,
     };
+
+    if (!supabase) {
+      const response = await apiClient.post('/auth/demo-register', {
+        fullName: payload.fullName.trim(),
+        email: payload.email.trim(),
+        password: payload.password,
+        registerNumber: payload.registerNo.trim().toUpperCase(),
+        department: payload.department,
+        year: yearMap[payload.year] ?? 1,
+        phone: payload.phone?.trim() || undefined,
+      });
+      const { token, user: rawUser } = response.data?.data || {};
+      if (!token || !rawUser) {
+        throw new Error('Could not create account.');
+      }
+      if (typeof window !== 'undefined') {
+        window.localStorage.setItem(DEMO_TOKEN_STORAGE_KEY, token);
+      }
+      setUser(mapApiProfileToUser(rawUser));
+      return { needsEmailConfirmation: false };
+    }
+
     const basePath = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
     const emailRedirectTo =
       typeof window !== 'undefined' ? `${window.location.origin}${basePath}/login` : undefined;
@@ -187,6 +225,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signOut = async () => {
     if (supabase) {
       await supabase.auth.signOut();
+    } else if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(DEMO_TOKEN_STORAGE_KEY);
     }
     setSession(null);
     setUser(null);

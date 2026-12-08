@@ -97,7 +97,10 @@ export async function getHealth(_req, res) {
       ...(adminKeyValid !== null ? { adminKeyValid } : {}),
       ...(httpStatus ? { httpStatus } : {}),
       ...(errorCode ? { errorCode } : {}),
-      uptimeSeconds: Math.floor(process.uptime()),
+      uptimeSeconds:
+        typeof process !== 'undefined' && typeof process.uptime === 'function'
+          ? Math.floor(process.uptime())
+          : 0,
     },
     200,
     {

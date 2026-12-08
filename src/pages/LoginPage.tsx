@@ -55,10 +55,13 @@ export function LoginPage() {
         </p>
 
         {!isConfigured ? (
-          <div className="mt-5 rounded-[6px] border border-line bg-paper p-3.5 text-xs text-muted">
-            Configure <code className="text-ink">VITE_SUPABASE_URL</code> and{' '}
-            <code className="text-ink">VITE_SUPABASE_PUBLISHABLE_KEY</code> in your environment to
-            enable sign in.
+          <div className="mt-5 rounded-[6px] border border-line bg-paper p-3.5 text-xs text-muted space-y-1">
+            <p className="font-medium text-ink">Local demo mode active</p>
+            <p>
+              Student: <code className="text-ink">arjun.menon@rset.ac.in</code> · Admin:{' '}
+              <code className="text-ink">lakshmi.nair@rset.ac.in</code> · Password:{' '}
+              <code className="text-ink">Password@123</code>
+            </p>
           </div>
         ) : null}
 

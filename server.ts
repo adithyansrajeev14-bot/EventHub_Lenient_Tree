@@ -19,7 +19,7 @@ for (const envPath of [
 const { createApp } = await import('./server/src/app.js');
 const { errorHandler } = await import('./server/src/middleware/errorHandler.js');
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = 3000;
 const isProduction = process.env.NODE_ENV === 'production';
 
 async function startServer() {

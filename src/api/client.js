@@ -43,6 +43,8 @@ export const apiClient = axios.create({
   timeout: 15000,
 });
 
+export const DEMO_TOKEN_STORAGE_KEY = 'eventhub_demo_token';
+
 apiClient.interceptors.request.use(async (config) => {
   if (supabase) {
     const {
@@ -52,12 +54,32 @@ apiClient.interceptors.request.use(async (config) => {
       config.headers = config.headers || {};
       config.headers.Authorization = `Bearer ${session.access_token}`;
     }
+  } else if (typeof window !== 'undefined') {
+    const demoToken = window.localStorage.getItem(DEMO_TOKEN_STORAGE_KEY);
+    if (demoToken) {
+      config.headers = config.headers || {};
+      config.headers.Authorization = `Bearer ${demoToken}`;
+    }
   }
   return config;
 });
 
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    if (
+      typeof response.data === 'string' &&
+      response.data.trimStart().startsWith('<')
+    ) {
+      return Promise.reject(
+        new ApiClientError(
+          'API endpoint returned HTML instead of JSON. Ensure the API Worker is deployed and bound to /api/*.',
+          'API_MISCONFIGURED',
+          502
+        )
+      );
+    }
+    return response;
+  },
   async (error) => {
     const status = error?.response?.status ?? 500;
     const serverError = error?.response?.data?.error;
@@ -71,6 +93,8 @@ apiClient.interceptors.response.use(
     if (status === 401) {
       if (supabase) {
         await supabase.auth.signOut().catch(() => {});
+      } else if (typeof window !== 'undefined') {
+        window.localStorage.removeItem(DEMO_TOKEN_STORAGE_KEY);
       }
       if (typeof unauthorizedHandler === 'function') {
         unauthorizedHandler();

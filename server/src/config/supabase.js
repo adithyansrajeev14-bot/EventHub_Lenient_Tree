@@ -1,8 +1,10 @@
 import { createClient } from '@supabase/supabase-js';
+import { mockSupabaseClient } from '../mock/mockSupabase.js';
 import { ApiError } from '../utils/ApiError.js';
 
 let cachedClient = null;
 let cachedSignature = '';
+let loggedMockNotice = false;
 
 function readCredentials() {
   const url = (process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim();
@@ -36,11 +38,18 @@ export const supabase = tryGetSupabaseClient();
 export function getSupabaseClient() {
   const client = tryGetSupabaseClient();
   if (!client) {
-    throw new ApiError(
-      503,
-      'DATABASE_NOT_CONFIGURED',
-      'Database connection is not configured. Set SUPABASE_URL and SUPABASE_SECRET_KEY in your environment.'
-    );
+    if (process.env.REQUIRE_SUPABASE === 'true') {
+      throw new ApiError(
+        503,
+        'DATABASE_NOT_CONFIGURED',
+        'Database connection is not configured. Add SUPABASE_URL and SUPABASE_SECRET_KEY to Worker Runtime Variables and Secrets.'
+      );
+    }
+    if (!loggedMockNotice) {
+      loggedMockNotice = true;
+      console.warn('[EventHub] Supabase credentials not set — using in-memory demo store.');
+    }
+    return mockSupabaseClient;
   }
   return client;
 }
