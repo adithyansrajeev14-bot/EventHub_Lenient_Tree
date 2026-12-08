@@ -63,7 +63,7 @@ function AdminRoute({ children }: { children: React.ReactNode }) {
 
 export function AppRoutes() {
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink">
+    <div className="flex min-h-screen flex-col text-ink">
       <Navbar />
       <main className="flex-1">
         <Routes>

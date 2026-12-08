@@ -26,7 +26,7 @@ export function StatCard({
 
   return (
     <div
-      className={`rounded-[6px] border border-line bg-paper-card p-4 ${className}`}
+      className={`rounded-[6px] border border-line bg-paper-card p-4 backdrop-blur-md ${className}`}
     >
       <div className="flex items-start justify-between gap-2">
         <span className="text-xs font-medium text-muted">{label}</span>

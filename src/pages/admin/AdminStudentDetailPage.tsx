@@ -123,7 +123,7 @@ export function AdminStudentDetailPage() {
           />
         ) : (
           <div className="space-y-8">
-            <section className="rounded-[6px] border border-line bg-paper-card p-6">
+            <section className="rounded-[6px] border border-line bg-paper-card p-6 backdrop-blur-md">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
@@ -131,7 +131,7 @@ export function AdminStudentDetailPage() {
                       {student.registerNumber}
                     </span>
                     {student.active ? (
-                      <span className="inline-flex rounded-[4px] border border-[#C6DCD1] bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand">
+                      <span className="inline-flex rounded-[4px] border border-brand/35 bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand">
                         Active
                       </span>
                     ) : (

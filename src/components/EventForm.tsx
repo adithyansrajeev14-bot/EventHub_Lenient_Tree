@@ -309,7 +309,7 @@ export function EventForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent px-5 text-sm font-medium text-white hover:bg-accent-hover disabled:opacity-55 whitespace-nowrap shrink-0"
+          className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent-fill px-5 text-sm font-medium text-[#FAF8F4] hover:bg-accent-fill-hover disabled:opacity-55 whitespace-nowrap shrink-0"
         >
           {submitting ? 'Saving...' : submitLabel}
         </button>

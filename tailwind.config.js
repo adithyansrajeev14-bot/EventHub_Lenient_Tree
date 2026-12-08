@@ -5,30 +5,32 @@ export default {
     extend: {
       colors: {
         paper: {
-          DEFAULT: '#FAF8F4',
-          card: '#FFFFFF',
-          subtle: '#F2EFE9',
+          DEFAULT: '#071120',
+          card: 'rgba(255, 255, 255, 0.08)',
+          subtle: 'rgba(255, 255, 255, 0.05)',
         },
         ink: {
-          DEFAULT: '#1C1B19',
-          secondary: '#57534E',
+          DEFAULT: '#F8FAFC',
+          secondary: '#CBD5E1',
         },
         brand: {
-          DEFAULT: '#1F4D3A',
-          hover: '#173A2B',
-          soft: '#EDF3F0',
+          DEFAULT: '#60A5FA',
+          hover: '#3B82F6',
+          soft: 'rgba(96, 165, 250, 0.16)',
         },
         accent: {
-          DEFAULT: '#C65D3B',
-          hover: '#B04E2E',
-          soft: '#FAF0EC',
+          DEFAULT: '#FB7185',
+          hover: '#F43F5E',
+          soft: 'rgba(251, 113, 133, 0.16)',
+          fill: '#2563EB',
+          'fill-hover': '#1D4ED8',
         },
         line: {
-          DEFAULT: '#E5E0D8',
-          strong: '#D3CCC0',
+          DEFAULT: 'rgba(255, 255, 255, 0.16)',
+          strong: 'rgba(255, 255, 255, 0.28)',
         },
         muted: {
-          DEFAULT: '#6E6960',
+          DEFAULT: '#94A3B8',
         },
       },
       fontFamily: {
@@ -41,8 +43,8 @@ export default {
         badge: '4px',
       },
       boxShadow: {
-        card: '0 4px 14px rgba(28, 27, 25, 0.06)',
-        dialog: '0 10px 30px rgba(28, 27, 25, 0.12)',
+        card: '0 8px 28px rgba(2, 8, 23, 0.45)',
+        dialog: '0 18px 46px rgba(2, 8, 23, 0.65)',
       },
     },
   },

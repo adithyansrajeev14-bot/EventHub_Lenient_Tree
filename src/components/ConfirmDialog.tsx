@@ -39,7 +39,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/35 p-4 transition-opacity"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#030914]/75 p-4 backdrop-blur-xs transition-opacity"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
@@ -48,7 +48,7 @@ export function ConfirmDialog({
       }}
     >
       <div
-        className="w-full max-w-md rounded-[6px] border border-line bg-paper-card p-6 shadow-dialog"
+        className="w-full max-w-md rounded-[6px] border border-line-strong bg-[#0E203D]/95 p-6 shadow-dialog backdrop-blur-md"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -83,8 +83,8 @@ export function ConfirmDialog({
             disabled={loading}
             className={`inline-flex h-11 items-center justify-center rounded-[6px] px-4 text-sm font-medium text-white disabled:opacity-55 whitespace-nowrap shrink-0 ${
               tone === 'danger'
-                ? 'bg-accent hover:bg-accent-hover'
-                : 'bg-brand hover:bg-brand-hover'
+                ? 'bg-rose-600 hover:bg-rose-500'
+                : 'bg-accent-fill hover:bg-accent-fill-hover'
             }`}
           >
             {loading ? 'Working...' : confirmLabel}

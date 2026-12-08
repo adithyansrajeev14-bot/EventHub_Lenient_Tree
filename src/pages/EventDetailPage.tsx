@@ -170,25 +170,25 @@ export function EventDetailPage() {
               </div>
             ) : (
               <div
-                className={`flex min-h-[144px] flex-col justify-between rounded-[6px] p-6 sm:min-h-[168px] sm:p-8 ${
+                className={`flex min-h-[144px] flex-col justify-between rounded-[6px] p-6 backdrop-blur-md sm:min-h-[168px] sm:p-8 ${
                   event.status === 'cancelled'
                     ? 'border border-line bg-paper-subtle text-ink'
                     : event.status === 'draft'
                     ? 'border border-line-strong bg-paper-card text-ink'
-                    : 'bg-brand text-paper'
+                    : 'border border-brand/35 bg-gradient-to-br from-[#10294E]/90 to-[#0B1B36]/90 text-ink'
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <span
                     className={`text-xs font-medium ${
-                      event.status === 'published' ? 'text-paper/80' : 'text-muted'
+                      event.status === 'published' ? 'text-ink-secondary' : 'text-muted'
                     }`}
                   >
                     {event.department === 'All' ? 'All departments' : `${event.department} Department`}
                   </span>
                   <span
                     className={`font-serif text-2xl font-medium tabular-nums ${
-                      event.status === 'published' ? 'text-paper/90' : 'text-ink'
+                      event.status === 'published' ? 'text-ink' : 'text-ink'
                     }`}
                   >
                     {event.dayNumber} {event.monthLabel}
@@ -248,7 +248,7 @@ export function EventDetailPage() {
                       type="button"
                       disabled={busy || Boolean(disabledReason)}
                       onClick={handleEnroll}
-                      className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:bg-line-strong disabled:text-muted whitespace-nowrap shrink-0"
+                      className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent-fill px-5 text-sm font-medium text-[#FAF8F4] transition-colors hover:bg-accent-fill-hover disabled:cursor-not-allowed disabled:border disabled:border-line disabled:bg-paper-subtle disabled:text-muted whitespace-nowrap shrink-0"
                     >
                       {busy ? 'Enrolling...' : 'Enroll'}
                     </button>

@@ -10,11 +10,11 @@ interface StatusBadgeProps {
 const STATUS_STYLES: Record<BadgeStatus, { label: string; classes: string }> = {
   registered: {
     label: 'Registered',
-    classes: 'bg-brand-soft text-brand border border-[#C6DCD1]',
+    classes: 'bg-brand-soft text-brand border border-brand/35',
   },
   waitlisted: {
     label: 'Waitlisted',
-    classes: 'bg-[#FDF6E7] text-[#8F5B08] border border-[#EBD5A7]',
+    classes: 'bg-amber-400/15 text-amber-300 border border-amber-300/35',
   },
   cancelled: {
     label: 'Cancelled',
@@ -22,7 +22,7 @@ const STATUS_STYLES: Record<BadgeStatus, { label: string; classes: string }> = {
   },
   attended: {
     label: 'Attended',
-    classes: 'bg-ink text-paper border border-ink',
+    classes: 'bg-white/15 text-ink border border-line-strong',
   },
   draft: {
     label: 'Draft',

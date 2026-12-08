@@ -58,7 +58,7 @@ export function Pagination({
                 aria-current={isCurrent ? 'page' : undefined}
                 className={`inline-flex h-11 min-w-[44px] items-center justify-center rounded-[6px] border px-2.5 text-xs font-medium tabular-nums whitespace-nowrap shrink-0 ${
                   isCurrent
-                    ? 'border-brand bg-brand text-paper'
+                    ? 'border-brand/50 bg-accent-fill text-white'
                     : 'border-line bg-paper-card text-ink hover:border-line-strong hover:bg-paper-subtle'
                 }`}
               >

@@ -262,7 +262,7 @@ export function AdminEventsPage() {
         </div>
         <Link
           to="/admin/events/new"
-          className="inline-flex h-11 items-center gap-1.5 rounded-[6px] bg-accent px-4 text-xs font-medium text-white hover:bg-accent-hover whitespace-nowrap shrink-0 self-start sm:self-auto"
+          className="inline-flex h-11 items-center gap-1.5 rounded-[6px] bg-accent-fill px-4 text-xs font-medium text-[#FAF8F4] hover:bg-accent-fill-hover whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
           <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
           New event

@@ -200,7 +200,7 @@ export function ProfilePage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent px-5 text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-55 whitespace-nowrap shrink-0"
+            className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent-fill px-5 text-sm font-medium text-[#FAF8F4] transition-colors hover:bg-accent-fill-hover disabled:opacity-55 whitespace-nowrap shrink-0"
           >
             {saving ? 'Saving...' : 'Save changes'}
           </button>

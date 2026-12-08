@@ -77,7 +77,7 @@ export function Navbar({ previewRole, embedded = false }: NavbarProps) {
     <header
       className={`${
         embedded ? 'relative' : 'sticky top-0 z-40'
-      } border-b border-line bg-paper`}
+      } border-b border-line bg-white/[0.06] backdrop-blur-md`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-8">
@@ -126,7 +126,7 @@ export function Navbar({ previewRole, embedded = false }: NavbarProps) {
               {menuOpen ? (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-1.5 w-60 rounded-[6px] border border-line bg-paper-card p-1.5 shadow-dialog"
+                  className="absolute right-0 mt-1.5 w-60 rounded-[6px] border border-line-strong bg-[#0B1930] p-1.5 shadow-dialog"
                 >
                   <div className="border-b border-line px-2.5 py-2">
                     <p className="text-sm font-medium text-ink">{displayName}</p>
@@ -169,7 +169,7 @@ export function Navbar({ previewRole, embedded = false }: NavbarProps) {
               </Link>
               <Link
                 to="/register"
-                className="inline-flex h-9 items-center rounded-[6px] bg-accent px-3.5 text-xs font-medium text-white hover:bg-accent-hover whitespace-nowrap shrink-0"
+                className="inline-flex h-9 items-center rounded-[6px] bg-accent-fill px-3.5 text-xs font-medium text-[#FAF8F4] hover:bg-accent-fill-hover whitespace-nowrap shrink-0"
               >
                 Register
               </Link>
@@ -194,7 +194,7 @@ export function Navbar({ previewRole, embedded = false }: NavbarProps) {
 
       {/* Simple slide-down mobile menu */}
       <div
-        className={`overflow-hidden border-t border-line bg-paper-card transition-all duration-150 md:hidden ${
+        className={`overflow-hidden border-t border-line bg-[#0B1930]/95 backdrop-blur-md transition-all duration-150 md:hidden ${
           mobileOpen ? 'max-h-96 opacity-100' : 'max-h-0 border-t-0 opacity-0'
         }`}
       >
@@ -241,7 +241,7 @@ export function Navbar({ previewRole, embedded = false }: NavbarProps) {
               </Link>
               <Link
                 to="/register"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-accent text-xs font-medium text-white"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-accent-fill text-xs font-medium text-[#FAF8F4] hover:bg-accent-fill-hover"
               >
                 Register
               </Link>

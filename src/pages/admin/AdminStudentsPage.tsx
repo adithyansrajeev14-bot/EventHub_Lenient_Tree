@@ -84,14 +84,14 @@ function StudentFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/35 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#030914]/75 p-4 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="student-modal-title"
       onClick={() => !saving && onClose()}
     >
       <div
-        className="w-full max-w-lg rounded-[6px] border border-line bg-paper-card p-6 shadow-dialog"
+        className="w-full max-w-lg rounded-[6px] border border-line-strong bg-[#0E203D]/95 p-6 shadow-dialog backdrop-blur-md"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-line pb-3">
@@ -225,7 +225,7 @@ function StudentFormModal({
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex h-11 items-center rounded-[6px] bg-accent px-4 text-xs font-medium text-white hover:bg-accent-hover disabled:opacity-55"
+              className="inline-flex h-11 items-center rounded-[6px] bg-accent-fill px-4 text-xs font-medium text-[#FAF8F4] hover:bg-accent-fill-hover disabled:opacity-55"
             >
               {saving ? 'Saving...' : initialStudent ? 'Save changes' : 'Add student'}
             </button>
@@ -392,7 +392,7 @@ export function AdminStudentsPage() {
       header: 'Status',
       render: (row) =>
         row.active ? (
-          <span className="inline-flex rounded-[4px] border border-[#C6DCD1] bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand">
+          <span className="inline-flex rounded-[4px] border border-brand/35 bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand">
             Active
           </span>
         ) : (
@@ -452,7 +452,7 @@ export function AdminStudentsPage() {
             setEditingStudent(null);
             setModalOpen(true);
           }}
-          className="inline-flex h-11 items-center gap-1.5 rounded-[6px] bg-accent px-4 text-xs font-medium text-white hover:bg-accent-hover whitespace-nowrap shrink-0 self-start sm:self-auto"
+          className="inline-flex h-11 items-center gap-1.5 rounded-[6px] bg-accent-fill px-4 text-xs font-medium text-[#FAF8F4] hover:bg-accent-fill-hover whitespace-nowrap shrink-0 self-start sm:self-auto"
         >
           <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
           Add student

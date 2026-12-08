@@ -37,7 +37,7 @@ export function EventCard({
 
   return (
     <article
-      className={`group flex flex-col justify-between rounded-[6px] border border-line bg-paper-card p-5 transition-all hover:border-line-strong hover:shadow-card ${className}`}
+      className={`group flex flex-col justify-between rounded-[6px] border border-line bg-paper-card p-5 backdrop-blur-md transition-all hover:border-line-strong hover:shadow-card ${className}`}
     >
       <div>
         <div className="flex items-start gap-3.5">
@@ -104,7 +104,7 @@ export function EventCard({
               You&apos;re enrolled
             </span>
           ) : isWaitlisted ? (
-            <span className="text-xs font-medium text-[#8F5B08]">On waitlist</span>
+            <span className="text-xs font-medium text-amber-300">On waitlist</span>
           ) : (
             <span
               className={`text-xs font-medium tabular-nums ${
@@ -147,14 +147,14 @@ export function EventCard({
               type="button"
               disabled={busy}
               onClick={() => onEnroll(event)}
-              className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent px-4 text-xs font-medium text-white transition-colors hover:bg-accent-hover whitespace-nowrap shrink-0 disabled:cursor-not-allowed disabled:opacity-55"
+              className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent-fill px-4 text-xs font-medium text-[#FAF8F4] transition-colors hover:bg-accent-fill-hover whitespace-nowrap shrink-0 disabled:cursor-not-allowed disabled:opacity-55"
             >
               {busy ? 'Saving...' : 'Enroll'}
             </button>
           ) : (
             <Link
               to={`/events/${event.id}`}
-              className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent px-4 text-xs font-medium text-white hover:bg-accent-hover whitespace-nowrap shrink-0"
+              className="inline-flex h-11 items-center justify-center rounded-[6px] bg-accent-fill px-4 text-xs font-medium text-[#FAF8F4] hover:bg-accent-fill-hover whitespace-nowrap shrink-0"
             >
               View event
             </Link>

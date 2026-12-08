@@ -191,8 +191,8 @@ export function AdminEventParticipantsPage() {
             onClick={() => handleToggleAttendance(row)}
             className={`inline-flex h-11 items-center rounded-[6px] border px-3 text-xs font-medium transition-colors whitespace-nowrap ${
               isAttended
-                ? 'border-ink bg-ink text-paper hover:bg-ink/90'
-                : 'border-line-strong bg-paper text-ink hover:bg-paper-subtle'
+                ? 'border-brand/45 bg-brand-soft text-brand hover:bg-brand/25'
+                : 'border-line-strong bg-paper-subtle text-ink hover:bg-white/10'
             } disabled:opacity-50`}
           >
             {isAttended ? 'Attended' : 'Mark attended'}
@@ -251,7 +251,7 @@ export function AdminEventParticipantsPage() {
                 type="button"
                 disabled={loading || filtered.length === 0}
                 onClick={handleExportCsv}
-                className="inline-flex h-11 items-center gap-1.5 rounded-[6px] bg-brand px-4 text-xs font-medium text-white hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap"
+                className="inline-flex h-11 items-center gap-1.5 rounded-[6px] border border-brand/40 bg-brand/20 px-4 text-xs font-medium text-ink hover:bg-brand/30 disabled:cursor-not-allowed disabled:opacity-45 whitespace-nowrap"
               >
                 <Download className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Export CSV

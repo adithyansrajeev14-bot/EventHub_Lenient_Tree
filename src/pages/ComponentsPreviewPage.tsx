@@ -318,10 +318,10 @@ export function ComponentsPreviewPage() {
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-secondary">
           Every shared component rendered across its interactive, empty, loading, and error states.
-          Palette tokens: <code className="text-xs">paper #FAF8F4</code>,{' '}
-          <code className="text-xs">ink #1C1B19</code>,{' '}
-          <code className="text-xs">brand #1F4D3A</code>,{' '}
-          <code className="text-xs">accent #C65D3B</code>.
+          Palette tokens: <code className="text-xs">paper #071120</code>,{' '}
+          <code className="text-xs">ink #F8FAFC</code>,{' '}
+          <code className="text-xs">brand #60A5FA</code>,{' '}
+          <code className="text-xs">accent #2563EB / #FB7185</code>.
         </p>
       </header>
 
@@ -597,14 +597,14 @@ export function ComponentsPreviewPage() {
               <button
                 type="button"
                 onClick={() => setDialogTone('danger')}
-                className="inline-flex h-9 items-center rounded-[6px] bg-accent px-3.5 text-xs font-medium text-white hover:bg-accent-hover"
+                className="inline-flex h-9 items-center rounded-[6px] bg-rose-600 px-3.5 text-xs font-medium text-white hover:bg-rose-500"
               >
                 Open danger dialog
               </button>
               <button
                 type="button"
                 onClick={() => setDialogTone('default')}
-                className="inline-flex h-9 items-center rounded-[6px] bg-brand px-3.5 text-xs font-medium text-white hover:bg-brand-hover"
+                className="inline-flex h-9 items-center rounded-[6px] bg-accent-fill px-3.5 text-xs font-medium text-white hover:bg-accent-fill-hover"
               >
                 Open standard dialog
               </button>

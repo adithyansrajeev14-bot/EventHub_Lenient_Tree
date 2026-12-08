@@ -25,7 +25,7 @@ export function ToastCard({ toast, onDismiss }: ToastCardProps) {
   return (
     <div
       role={toast.variant === 'error' ? 'alert' : 'status'}
-      className="flex w-full max-w-sm items-start gap-3 rounded-[6px] border border-line bg-paper-card p-3.5 shadow-card transition-all"
+      className="flex w-full max-w-sm items-start gap-3 rounded-[6px] border border-line-strong bg-[#0E203D]/90 p-3.5 shadow-card backdrop-blur-md transition-all"
     >
       <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${iconTone}`} strokeWidth={1.75} aria-hidden="true" />
       <div className="min-w-0 flex-1">

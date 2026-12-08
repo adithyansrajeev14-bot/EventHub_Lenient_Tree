@@ -73,7 +73,7 @@ export function RegisterPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-      <div className="mx-auto max-w-lg rounded-[6px] border border-line bg-paper-card p-6 sm:p-8">
+      <div className="mx-auto max-w-lg rounded-[6px] border border-line bg-paper-card p-6 backdrop-blur-md sm:p-8">
         <p className="text-xs font-medium text-muted">Student Registration</p>
         <h1 className="mt-1.5 font-serif text-3xl font-medium tracking-tight text-ink">
           Create account
@@ -204,7 +204,7 @@ export function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex h-11 w-full items-center justify-center rounded-[6px] bg-accent px-4 text-sm font-medium text-white transition-colors hover:bg-accent-hover disabled:opacity-55"
+            className="inline-flex h-11 w-full items-center justify-center rounded-[6px] bg-accent-fill px-4 text-sm font-medium text-[#FAF8F4] transition-colors hover:bg-accent-fill-hover disabled:opacity-55"
           >
             {submitting ? 'Creating account...' : 'Create account'}
           </button>

@@ -54,7 +54,7 @@ export function DataTable<T>({
   if (error) {
     return (
       <div
-        className={`flex flex-col items-start gap-3 rounded-[6px] border border-line bg-paper-card p-6 sm:flex-row sm:items-center sm:justify-between ${className}`}
+        className={`flex flex-col items-start gap-3 rounded-[6px] border border-line bg-paper-card p-6 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between ${className}`}
         role="alert"
       >
         <div className="flex items-start gap-3">
@@ -90,7 +90,7 @@ export function DataTable<T>({
   }
 
   return (
-    <div className={`w-full min-w-0 overflow-hidden rounded-[6px] border border-line bg-paper-card ${className}`}>
+    <div className={`w-full min-w-0 overflow-hidden rounded-[6px] border border-line bg-paper-card backdrop-blur-md ${className}`}>
       <div className="w-full overflow-x-auto">
         <table className="w-full border-collapse text-left text-sm">
           <thead>

@@ -2,25 +2,27 @@
 @config "../tailwind.config.js";
 
 @theme {
-  --color-paper: #FAF8F4;
-  --color-paper-card: #FFFFFF;
-  --color-paper-subtle: #F2EFE9;
+  --color-paper: #071120;
+  --color-paper-card: rgba(255, 255, 255, 0.08);
+  --color-paper-subtle: rgba(255, 255, 255, 0.05);
 
-  --color-ink: #1C1B19;
-  --color-ink-secondary: #57534E;
+  --color-ink: #F8FAFC;
+  --color-ink-secondary: #CBD5E1;
 
-  --color-brand: #1F4D3A;
-  --color-brand-hover: #173A2B;
-  --color-brand-soft: #EDF3F0;
+  --color-brand: #60A5FA;
+  --color-brand-hover: #3B82F6;
+  --color-brand-soft: rgba(96, 165, 250, 0.16);
 
-  --color-accent: #C65D3B;
-  --color-accent-hover: #B04E2E;
-  --color-accent-soft: #FAF0EC;
+  --color-accent: #FB7185;
+  --color-accent-hover: #F43F5E;
+  --color-accent-soft: rgba(251, 113, 133, 0.16);
+  --color-accent-fill: #2563EB;
+  --color-accent-fill-hover: #1D4ED8;
 
-  --color-line: #E5E0D8;
-  --color-line-strong: #D3CCC0;
+  --color-line: rgba(255, 255, 255, 0.16);
+  --color-line-strong: rgba(255, 255, 255, 0.28);
 
-  --color-muted: #6E6960;
+  --color-muted: #94A3B8;
 
   --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
@@ -28,11 +30,28 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     font-family: var(--font-sans);
-    background-color: var(--color-paper);
+    background-color: #071120;
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #071120;
+    background-image:
+      radial-gradient(ellipse 75% 55% at 12% 8%, rgba(56, 189, 248, 0.22), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 88% 14%, rgba(255, 255, 255, 0.14), transparent 55%),
+      radial-gradient(ellipse 70% 55% at 50% 95%, rgba(37, 99, 235, 0.22), transparent 60%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+  }
+
+  select option {
+    background-color: #0b182e;
+    color: #f8fafc;
   }
 
   h1, h2 {

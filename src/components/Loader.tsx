@@ -6,7 +6,7 @@ interface LoaderProps {
 }
 
 function SkeletonBlock({ className }: { className: string }) {
-  return <div className={`animate-pulse rounded-[4px] bg-[#EAE4DA] ${className}`} />;
+  return <div className={`animate-pulse rounded-[4px] bg-paper-subtle ${className}`} />;
 }
 
 export function Loader({
